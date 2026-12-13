@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PDPM ICD-10 Lookup FY 2027: Clinical Category, NTA &amp; SLP | DolphinCare</title>
+<meta name="description" content="Free PDPM ICD-10 lookup for FY 2027: see any ICD-10-CM code's clinical category, Return to Provider status, surgery eligibility, NTA points, and SLP comorbidity." />
+<link rel="canonical" href="https://dolphincare.ai/pdpm-icd-10-lookup" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="DolphinCare" />
+<meta property="og:title" content="PDPM ICD-10 Lookup FY 2027: Clinical Category, NTA &amp; SLP" />
+<meta property="og:description" content="Free PDPM ICD-10 lookup for FY 2027: see any ICD-10-CM code's clinical category, Return to Provider status, surgery eligibility, NTA points, and SLP comorbidity." />
+<meta property="og:url" content="https://dolphincare.ai/pdpm-icd-10-lookup" />
+<meta name="twitter:card" content="summary" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebPage","@id":"https://dolphincare.ai/pdpm-icd-10-lookup#page","url":"https://dolphincare.ai/pdpm-icd-10-lookup","name":"PDPM ICD-10 Lookup for FY 2027","description":"Check any ICD-10-CM code's PDPM clinical category, Return to Provider status, surgery eligibility, NTA points, and SLP comorbidity status.","dateModified":"2026-11-23","inLanguage":"en-US","about":{"@type":"Thing","name":"PDPM ICD-10-CM mapping"},"publisher":{"@type":"Organization","@id":"https://dolphincare.ai/#organization","name":"DolphinCare","url":"https://dolphincare.ai"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does Return to Provider mean in PDPM?","acceptedAnswer":{"@type":"Answer","text":"Return to Provider means CMS does not accept the ICD-10-CM code as the primary diagnosis in MDS item I0020B. CMS says a more specific code better shows the main reason for the Medicare Part A SNF stay. In the FY 2027 mapping, 36,860 codes (49%) are Return to Provider."}},
+{"@type":"Question","name":"How does the primary diagnosis affect PDPM payment?","acceptedAnswer":{"@type":"Answer","text":"The ICD-10-CM code in I0020B sets the resident's PDPM clinical category. The clinical category decides the PT and OT category, and the Acute Neurologic category also counts as one of the three SLP conditions. It does not change the Nursing or NTA groups."}},
+{"@type":"Question","name":"What does \"may be eligible for surgery\" mean?","acceptedAnswer":{"@type":"Answer","text":"Some codes move into a surgical clinical category if the resident had a related major procedure during the prior inpatient stay, coded in J2100 and J2300 to J2940. Without that procedure, the code stays in its default clinical category."}},
+{"@type":"Question","name":"How do I find a code CMS accepts as the primary diagnosis?","acceptedAnswer":{"@type":"Answer","text":"Search for the diagnosis, then use the buttons under the search box to narrow the list. The tool hides Return to Provider codes by default. If you uncheck the box to see one, it lists more specific codes that fill in a side or body site and can be primary. Use one only if the medical record supports it."}},
+{"@type":"Question","name":"Which ICD-10 codes add NTA points?","acceptedAnswer":{"@type":"Answer","text":"The CMS mapping lists 2,140 ICD-10-CM codes that count as NTA comorbidities when coded in MDS item I8000, plus HIV/AIDS (B20) on the claim, worth 8 points. Other NTA conditions, such as diabetes and COPD, count through their own Section I checkboxes."}}
+]}]}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#0369A1;--brand-dark:#0C4A6E;--accent:#06B6D4;--text:#0F172A;--muted:#64748B;--border:#E2E8F0;--bg:#fff;--bg-alt:#F8FAFC;--red:#DC2626;--green:#059669;--amber:#B45309;--violet:#6D28D9}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.55}
+.site-header{background:var(--brand-dark);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand-name{font-weight:700;font-size:17px}.brand-name span{color:var(--accent)}
+.page-title{font-size:12px;color:#93C5FD}
+main{padding:24px;max-width:1080px;margin:0 auto}
+h1{font-size:24px;color:var(--brand-dark);letter-spacing:-.02em;margin-bottom:6px}
+h2{font-size:17px;color:var(--brand-dark);margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--brand)}
+h3{font-size:14px;color:var(--brand-dark);margin:14px 0 4px}
+p{max-width:820px;margin-bottom:8px}
+a{color:var(--brand)}
+.meta-line{font-size:12px;color:var(--muted);margin-bottom:12px}
+.tool{border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--bg-alt);margin:18px 0}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search-row input{flex:1;min-width:240px;padding:11px 14px;font-size:16px;border:1px solid var(--border);border-radius:8px;font-family:inherit;background:#fff}
+.search-row input:focus{outline:none;border-color:var(--brand)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:#fff;color:var(--muted);font-size:12.5px;cursor:pointer;font-family:inherit}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.status{font-size:12.5px;color:var(--muted);margin:10px 0 4px}
+.results{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+.card-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.code{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--brand);font-size:15px}
+.desc{font-size:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:12px;padding:3px 9px;border-radius:6px;border:1px solid var(--border);background:var(--bg-alt)}
+.tag.cat{background:#EFF6FF;border-color:#BFDBFE;color:#1E3A8A}
+.tag.rtp{background:#FEF2F2;border-color:#FECACA;color:var(--red);font-weight:600}
+.tag.nta{background:#ECFDF5;border-color:#A7F3D0;color:#065F46;font-weight:600}
+.tag.slp{background:#F5F3FF;border-color:#DDD6FE;color:var(--violet);font-weight:600}
+.tag.surg{background:#FFFBEB;border-color:#FDE68A;color:var(--amber)}
+.tag.hint{background:#fff;border-style:dashed;color:var(--muted)}
+.explain{font-size:12.5px;color:var(--muted);margin-top:6px}
+.more{font-size:12.5px;color:var(--muted);padding:6px 2px}
+mark{background:#FEF9C3;color:inherit;padding:0 1px;border-radius:2px}
+h3.grp{font-size:14px;color:var(--brand-dark);margin:16px 0 6px;padding-top:6px;border-top:1px solid var(--border)}
+.tip{font-size:13px;background:#fff;border:1px solid #BFDBFE;border-left:3px solid var(--brand);border-radius:6px;padding:8px 12px;margin-top:8px}
+.linkbtn{background:none;border:none;padding:0;color:var(--brand);font:inherit;text-decoration:underline;cursor:pointer}
+.seventh{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:8px;font-size:13px}
+.seventh select{padding:5px 8px;border:1px solid var(--border);border-radius:6px;font:inherit;font-size:13px;background:#fff}
+.seventh .help{flex-basis:100%;font-size:12px;color:var(--muted)}
+.pick{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.pick-row{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-size:13px;margin-top:4px}
+.fam-note{font-size:12px;color:var(--muted);margin-top:6px}
+.showmore{margin-top:6px;padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--brand);font:inherit;font-weight:600;cursor:pointer}
+.fam{margin-top:8px}
+.fam summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--brand)}
+.vars{list-style:none;margin-top:6px;border-top:1px solid var(--border)}
+.vars li{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
+.vars li:last-child{border-bottom:none}
+.vars .code{font-size:13.5px}
+.vars .tag{font-size:11.5px;padding:1px 7px}
+.hidden{display:none!important}
+.hide-rtp{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;cursor:pointer}
+.hide-rtp.off{color:var(--muted);cursor:default}
+.hide-rtp input{width:16px;height:16px}
+.narrow{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.ngroup{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nlabel{font-size:12.5px;font-weight:600;color:var(--brand-dark);min-width:118px}
+.nbtn{padding:4px 11px;border-radius:6px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:12.5px;cursor:pointer;font-family:inherit}
+.nbtn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.nclear{font-size:12.5px}
+.quick{font-size:12.5px;margin-top:6px}
+.warn{font-size:13px;background:#FFFBEB;border:1px solid #FDE68A;border-left:3px solid var(--amber);border-radius:6px;padding:8px 12px;margin-top:8px}
+.copy{padding:1px 8px;border:1px solid var(--border);border-radius:5px;background:#fff;color:var(--brand);font:inherit;font-size:11.5px;cursor:pointer}
+.sline{font-size:13px;margin:8px 0 2px}
+.pickitem{padding:6px 0;border-bottom:1px solid var(--border)}
+.pickitem:last-child{border-bottom:none}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;margin:8px 0}
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg-alt);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--border)}
+td{padding:8px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.note{font-size:12.5px;color:var(--muted);padding:8px 12px;background:var(--bg-alt);border-left:3px solid var(--brand);border-radius:6px;margin:8px 0;max-width:820px}
+.tool-links{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 4px;font-weight:500}
+.cta{margin-top:32px;padding:16px 18px;border-radius:8px;background:var(--bg-alt);border:1px solid var(--border);max-width:820px}
+footer{margin-top:48px;padding:18px 24px;border-top:1px solid var(--border);background:var(--bg-alt);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){main{padding:16px}.site-header{padding:12px 16px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div><div class="brand-name">Dolphin<span>Care</span></div><div class="page-title">PDPM ICD-10 Lookup · FY 2027</div></div>
+</header>
+<main>
+<h1>PDPM ICD-10 Lookup for FY 2027</h1>
+<p class="meta-line">Last reviewed November 15, 2026 · Uses the CMS FY 2027 PDPM ICD-10 mapping (dated July 20, 2026), valid October 1, 2026 to September 30, 2027</p>
+<p>Type an ICD-10-CM code or a few words of a diagnosis. Use the buttons that appear under the search box to narrow a long list, for example by side or part of the bone. You'll see its PDPM clinical category, whether CMS accepts it as the primary diagnosis (I0020B), whether a prior surgery can change the category, and whether it adds NTA points or counts as an SLP comorbidity through I8000.</p>
+<p class="tool-links"><a href="/pdpm-cheat-sheet">PDPM cheat sheet</a> <a href="/pdpm-calculator">PDPM calculator</a></p>
+
+<section class="tool" aria-label="ICD-10 lookup tool">
+  <div class="search-row">
+    <label for="q" class="sr-only" style="position:absolute;left:-9999px">ICD-10 code or diagnosis</label>
+    <input id="q" type="search" placeholder="Type a code or words, e.g. S72.92XD, left hip fracture, dysphagia" autocomplete="off" />
+  </div>
+  <div class="narrow hidden" id="narrow" role="group" aria-label="Narrow down results"></div>
+  <div class="filters" role="group" aria-label="Filter results">
+    <button class="chip active" data-f="all">All codes</button>
+    <button class="chip" data-f="primary">Can be primary</button>
+    <button class="chip" data-f="rtp">Return to Provider</button>
+    <button class="chip" data-f="surg">Surgery eligible</button>
+    <button class="chip" data-f="nta">Adds NTA points</button>
+    <button class="chip" data-f="slp">SLP comorbidity</button>
+  </div>
+  <label class="hide-rtp" id="rtpwrap"><input type="checkbox" id="hidertp" checked /> <span id="rtptxt">Hide Return to Provider codes (<span id="rtpn">0</span> hidden)</span></label>
+  <div class="seventh hidden" id="seventh">
+    <strong>7th character:</strong>
+    <label>Encounter <select id="enc">
+      <option value="initial">A: initial encounter</option>
+      <option value="routine" selected>D: subsequent encounter, routine healing</option>
+      <option value="delayed">G: subsequent, delayed healing</option>
+      <option value="nonunion">K: subsequent, nonunion</option>
+      <option value="malunion">P: subsequent, malunion</option>
+      <option value="sequela">S: sequela</option>
+    </select></label>
+    <label>Fracture <select id="frx"><option value="closed" selected>Closed</option><option value="open">Open</option></select></label>
+    <span class="help">Injury codes need a 7th character. D (subsequent encounter) is for routine care during the healing or recovery phase, after active treatment. Letters shown are for closed fractures.</span>
+  </div>
+  <div class="status" id="status" aria-live="polite">Loading the FY 2027 code list…</div>
+  <div class="results" id="results"></div>
+</section>
+
+<h2 id="how-primary-diagnosis-works">How PDPM uses the primary diagnosis</h2>
+<p>The ICD-10-CM code in MDS item I0020B sets the resident's <strong>clinical category</strong>. The clinical category decides the <strong>PT and OT category</strong>. The Acute Neurologic category also counts as one of the three <strong>SLP conditions</strong>. The primary diagnosis does not change the Nursing or NTA groups.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Clinical category</th><th>PT/OT category</th><th>Codes in FY 2027 mapping</th></tr></thead>
+  <tbody>
+    <tr><td>Major Joint Replacement or Spinal Surgery</td><td>Major Joint Replacement or Spinal Surgery</td><td>795</td></tr>
+    <tr><td>Orthopedic Surgery (Except Major Joint Replacement or Spinal Surgery)</td><td>Other Orthopedic</td><td>4,604</td></tr>
+    <tr><td>Non-Surgical Orthopedic/Musculoskeletal</td><td>Other Orthopedic</td><td>11,581</td></tr>
+    <tr><td>Non-Orthopedic Surgery</td><td>Non-Orthopedic Surgery and Acute Neurologic</td><td>1,551</td></tr>
+    <tr><td>Acute Neurologic</td><td>Non-Orthopedic Surgery and Acute Neurologic (also an SLP condition)</td><td>2,034</td></tr>
+    <tr><td>Medical Management</td><td>Medical Management</td><td>13,450</td></tr>
+    <tr><td>Acute Infections</td><td>Medical Management</td><td>1,329</td></tr>
+    <tr><td>Cardiovascular and Coagulations</td><td>Medical Management</td><td>1,172</td></tr>
+    <tr><td>Cancer</td><td>Medical Management</td><td>1,021</td></tr>
+    <tr><td>Pulmonary</td><td>Medical Management</td><td>482</td></tr>
+    <tr><td><strong>Return to Provider</strong></td><td>Not accepted as primary diagnosis</td><td>36,860</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="return-to-provider">What "Return to Provider" means</h2>
+<p>About half of all ICD-10-CM codes (36,860 of 74,879, or 49%) map to <strong>Return to Provider</strong>. CMS does not accept these codes as the primary diagnosis in I0020B. In the FY 2027 rule, CMS explains this is not a judgment about how serious the condition is. It means a more specific code better shows the main reason for the Part A SNF stay. In the FY 2027 mapping, that includes 95% of symptom codes (R codes), 98% of Z codes, and all external cause codes (V through Y).</p>
+<p>If a code comes back as Return to Provider, look for a more specific code that shows why the resident needs skilled care, and make sure the record supports it. The lookup hides Return to Provider codes by default so the list stays short. Uncheck the box above the results to see them. When a Return to Provider code has a more specific version that fills in a side or body site, the tool lists it. Use one only if the medical record supports it.</p>
+
+<h2 id="surgery-eligibility">Surgery eligibility (J2100 to J2940)</h2>
+<p>Some codes can move into a surgical category if the resident had a major procedure during the prior inpatient stay that relates to the SNF stay (J2100 = yes):</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Mapping says</th><th>Procedure items</th><th>Category if a procedure is coded</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="2">May be eligible for one of the two orthopedic surgery categories (4,202 codes)</td><td>J2300–J2420 (joint replacement, spinal surgery)</td><td>Major Joint Replacement or Spinal Surgery</td></tr>
+    <tr><td>J2500–J2530 (other orthopedic surgery)</td><td>Orthopedic Surgery (Except Major Joint Replacement or Spinal Surgery)</td></tr>
+    <tr><td>May be eligible for the non-orthopedic surgery category (661 codes)</td><td>J2600–J2940</td><td>Non-Orthopedic Surgery</td></tr>
+  </tbody>
+</table>
+</div>
+<p>If none of the matching procedures is coded, the code stays in its default category.</p>
+
+<h2 id="nta-slp-comorbidities">NTA and SLP comorbidities from ICD-10 codes</h2>
+<p>Many NTA and SLP comorbidities are coded in <strong>I8000</strong> with an ICD-10-CM code. The CMS mapping lists <strong>2,140 codes</strong> for NTA comorbidities and <strong>98 codes</strong> for SLP comorbidities. HIV/AIDS (B20) is the exception: it goes on the SNF claim, not the MDS, and is worth 8 NTA points plus an 18% increase to the Nursing component.</p>
+<p>Other comorbidities count through their own Section I checkboxes, not I8000. Examples: diabetes (I2900, 2 NTA points), asthma/COPD (I6200, 2 points), multiple sclerosis (I5200, 2 points), malnutrition (I5600, 1 point), and stroke, aphasia, hemiplegia, and TBI for SLP. When the tool recognizes one of these diagnosis families, it shows the Section I item to check. The full list with points is on the <a href="/pdpm-cheat-sheet#nta-comorbidity-list">PDPM cheat sheet</a>.</p>
+
+<h2 id="faq">PDPM ICD-10 questions</h2>
+<h3>What does Return to Provider mean in PDPM?</h3>
+<p>Return to Provider means CMS does not accept the ICD-10-CM code as the primary diagnosis in MDS item I0020B. CMS says a more specific code better shows the main reason for the Medicare Part A SNF stay. In the FY 2027 mapping, 36,860 codes (49%) are Return to Provider.</p>
+<h3>How does the primary diagnosis affect PDPM payment?</h3>
+<p>The ICD-10-CM code in I0020B sets the resident's PDPM clinical category. The clinical category decides the PT and OT category, and the Acute Neurologic category also counts as one of the three SLP conditions. It does not change the Nursing or NTA groups.</p>
+<h3>What does "may be eligible for surgery" mean?</h3>
+<p>Some codes move into a surgical clinical category if the resident had a related major procedure during the prior inpatient stay, coded in J2100 and J2300 to J2940. Without that procedure, the code stays in its default clinical category.</p>
+<h3>How do I find a code CMS accepts as the primary diagnosis?</h3>
+<p>Search for the diagnosis, then use the buttons under the search box to narrow the list. The tool hides Return to Provider codes by default. If you uncheck the box to see one, it lists more specific codes that fill in a side or body site and can be primary. Use one only if the medical record supports it.</p>
+<h3>Which ICD-10 codes add NTA points?</h3>
+<p>The CMS mapping lists 2,140 ICD-10-CM codes that count as NTA comorbidities when coded in MDS item I8000, plus HIV/AIDS (B20) on the claim, worth 8 points. Other NTA conditions, such as diabetes and COPD, count through their own Section I checkboxes.</p>
+
+<div class="cta"><strong>Catch missed comorbidities before the MDS is closed.</strong> DolphinCare's NTA Finder reviews the chart for NTA conditions that have support but aren't coded yet. <a href="/request-a-demo">Request a demo</a>.</div>
+
+<h2 id="sources">Sources</h2>
+<ul style="padding-left:18px;font-size:13px">
+  <li><a href="https://www.cms.gov/medicare/payment/prospective-payment-systems/skilled-nursing-facility-snf/patient-driven-model" rel="noopener">CMS Patient Driven Payment Model page: FY 2027 PDPM ICD-10 mappings (July 20, 2026)</a></li>
+  <li><a href="https://www.cms.gov/medicare/quality/nursing-home-improvement/resident-assessment-instrument-manual" rel="noopener">CMS MDS 3.0 RAI Manual v1.20.11, October 2026 (Chapter 6, PT Step 1 and Table 7)</a></li>
+  <li><a href="https://www.federalregister.gov/documents/2026/07/31/2026-15562/medicare-program-prospective-payment-system-and-consolidated-billing-for-skilled-nursing-facilities" rel="noopener">FY 2027 SNF PPS Final Rule (CMS-1843-F)</a></li>
+</ul>
+</main>
+<footer><div><strong style="color:var(--brand)">DolphinCare</strong> · dolphincare.ai</div><div>Data: CMS FY 2027 PDPM ICD-10 mapping. For reference only. Not coding, billing, or legal advice.</div></footer>
+
+<script>
+(function(){
+  // Where the developer hosts the data file. If window.PDPM_ICD is already set (preview build), it is used instead.
+  var DATA_URL = 'https://miriamz613.github.io/pdpm-data/pdpm-icd10-fy2027.json';
+  var MAX = 15, shown = 15;
+  var HINTS = [
+    [/^E(0[89]|1[013])/, 'I2900 Diabetes: NTA 2 points; Special Care High with insulin rules'],
+    [/^J4[1-7]|^J6[0-9]|^J70|^J84/, 'I6200 Asthma/COPD/chronic lung disease: NTA 2 points; Special Care High with shortness of breath lying flat'],
+    [/^G35/, 'I5200 Multiple sclerosis: NTA 2 points; Special Care Low if NFS ≤11'],
+    [/^E4[0-6]/, 'I5600 Malnutrition: NTA 1 point'],
+    [/^A4[01]/, 'I2100 Septicemia only if the record shows inflammation due to sepsis and a microbial process (otherwise code it in I8000): Special Care High'],
+    [/^J1[2-8]/, 'I2000 Pneumonia: Clinically Complex'],
+    [/^G20/, 'I5300 Parkinson’s: Special Care Low if NFS ≤11'],
+    [/^G80/, 'I4400 Cerebral palsy: Special Care Low if NFS ≤11'],
+    [/^G81|^I69[0-9]5/, 'I4900 Hemiplegia/hemiparesis: SLP comorbidity; Clinically Complex if NFS ≤11'],
+    [/^I6[0-3]|^I69|^G45[0-389]/, 'I4500 CVA/TIA/stroke (including after-effects that are still treated): SLP comorbidity'],
+    [/^S06/, 'I5500 Traumatic brain injury: SLP comorbidity'],
+    [/^J96/, 'I6300 Respiratory failure: Special Care Low with oxygen'],
+    [/^K5[01]/, 'I1300 Inflammatory bowel disease: NTA 1 point']
+  ];
+  var NARROW=[{"id":"side","label":"Side","options":[{"label":"Left","re":"\\bleft\\b"},{"label":"Right","re":"\\bright\\b"},{"label":"Both sides","re":"\\bbilateral\\b"}]},{"id":"part","label":"Part of bone","options":[{"label":"Head","re":"\\bhead of\\b"},{"label":"Neck","re":"\\bneck of\\b|\\b(?:intracapsular|transcervical|midcervical|basicervical|subcapital)\\b"},{"label":"Trochanter area","re":"trochanter|trochanteric"},{"label":"Shaft","re":"\\bshaft\\b"},{"label":"Upper end","re":"\\bupper end\\b"},{"label":"Lower end","re":"\\blower end\\b|condyl|\\blower epiphysis\\b"}]},{"id":"disp","label":"Displaced?","options":[{"label":"Displaced","re":"\\bdisplaced\\b"},{"label":"Nondisplaced","re":"\\bnondisplaced\\b"}]},{"id":"dmtype","label":"Diabetes type","options":[{"label":"Type 1","re":"\\btype 1 diabetes\\b"},{"label":"Type 2","re":"\\btype 2 diabetes\\b"},{"label":"Other types","re":"\\b(?:drug or chemical induced|other specified) diabetes\\b|diabetes mellitus due to underlying condition"}]},{"id":"stage","label":"Pressure ulcer stage","options":[{"label":"Stage 1","re":"pressure ulcer.*\\bstage 1\\b"},{"label":"Stage 2","re":"pressure ulcer.*\\bstage 2\\b"},{"label":"Stage 3","re":"pressure ulcer.*\\bstage 3\\b"},{"label":"Stage 4","re":"pressure ulcer.*\\bstage 4\\b"},{"label":"Unstageable","re":"\\bunstageable\\b"},{"label":"Deep tissue","re":"\\bdeep tissue\\b"}]},{"id":"hf","label":"Heart failure type","options":[{"label":"Systolic","re":"\\bsystolic \\(congestive\\) heart failure\\b"},{"label":"Diastolic","re":"\\bdiastolic \\(congestive\\) heart failure\\b"},{"label":"Combined","re":"\\bcombined systolic \\(congestive\\) and diastolic\\b"}]},{"id":"time","label":"Acute or chronic","options":[{"label":"Acute","re":"^(?!.*acute on chronic).*\\bacute\\b"},{"label":"Chronic","re":"^(?!.*acute on chronic).*\\bchronic\\b"},{"label":"Acute on chronic","re":"\\bacute on chronic\\b"}]},{"id":"stroke","label":"Stroke cause","options":[{"label":"Thrombosis","re":"\\bthrombosis of\\b"},{"label":"Embolism","re":"\\bembolism of\\b"},{"label":"Blockage or narrowing","re":"\\bocclusion or stenosis\\b"}]}];
+  var NRE=NARROW.map(function(g){return{id:g.id,label:g.label,opts:g.options.map(function(o){return{label:o.label,re:new RegExp(o.re,'i')};})};});
+  var D=null, filter='all', idx=null, dw=null, byCode={}, hideRtp=true, sel={};
+  var q=document.getElementById('q'), st=document.getElementById('status'), out=document.getElementById('results');
+  var PTOT={'Major Joint Replacement or Spinal Surgery':'PT/OT: Major Joint Replacement or Spinal Surgery','Orthopedic Surgery (Except Major Joint Replacement or Spinal Surgery)':'PT/OT: Other Orthopedic','Non-Surgical Orthopedic/Musculoskeletal':'PT/OT: Other Orthopedic','Non-Orthopedic Surgery':'PT/OT: Non-Ortho Surgery and Acute Neuro','Acute Neurologic':'PT/OT: Non-Ortho Surgery and Acute Neuro','Medical Management':'PT/OT: Medical Management','Acute Infections':'PT/OT: Medical Management','Cardiovascular and Coagulations':'PT/OT: Medical Management','Cancer':'PT/OT: Medical Management','Pulmonary':'PT/OT: Medical Management'};
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function ready(data){
+    D=data; useSyn(); D.d.forEach(function(r){byCode[r[0]]=r;}); idx=D.d.map(function(r){return (r[0].replace('.','')+' '+r[1]).toLowerCase();}); dw=D.d.map(function(r){return toks(r[1]);});
+    st.textContent=D.d.length.toLocaleString()+' ICD-10-CM codes loaded. Start typing.';
+    var u=new URLSearchParams(location.search).get('q'); if(u){q.value=u;}
+    run();
+  }
+  // Synonym layer: expansions, words to drop, groups (hip fracture), hints and tips come from the data file (key "syn").
+  function useSyn(){
+    if(!D.syn)return;
+    SYN=D.syn;ABBR={};SHOW={};QUIET={};
+    (SYN.expand||[]).forEach(function(e){ABBR[e.term]=e.to;if(e.show)SHOW[e.term]=e.show;if(e.quiet)QUIET[e.term]=1;});
+  }
+  function sameWord(t,w){return t===w||stem(t)===stem(w)||(w.length>5&&t.indexOf(w.slice(0,-1))===0);}
+  function hasWord(typed,w){return typed.some(function(t){return sameWord(t,w);});}
+  // Turns what the nurse typed into plain search words: fx/frx/broken -> fracture, L/R -> left/right, drops filler words.
+  function normTyped(raw){
+    var t=toks(raw.replace(/\ba[\s-]?fib\b/gi,'afib'));
+    if(!SYN)return t;
+    var n=t.length,res=[];
+    t.forEach(function(w){
+      var e=null,i;
+      for(i=0;i<SYN.norm.length;i++)if(SYN.norm[i].term===w){e=SYN.norm[i];break;}
+      if(e){if(e.only_with_other_words&&n<2)res.push(w);else res.push(e.to);return;}
+      for(i=0;i<SYN.ignore.length;i++)if(SYN.ignore[i].term===w){if(SYN.ignore[i].sets_encounter)$('enc').value=SYN.ignore[i].sets_encounter;return;}
+      res.push(w);});
+    return res.filter(function(w){
+      for(var i=0;i<SYN.drop.length;i++)if(SYN.drop[i].term===w&&hasWord(res,SYN.drop[i].when_with))return false;
+      return true;});
+  }
+  function sideOf(d){d=d.toLowerCase();return /\bleft\b/.test(d)?'left':/\bright\b/.test(d)?'right':'none';}
+  function findGroup(typed){
+    var gs=(SYN&&SYN.groups)||[];
+    for(var i=0;i<gs.length;i++){var g=gs[i];
+      if(g.all.every(function(w){return hasWord(typed,w);})&&!(g.not||[]).some(function(w){return hasWord(typed,w);}))return g;}
+    return null;}
+  // The rows of one group (for example hip fracture), set by set, with the side filter and any extra words applied.
+  function groupFams(g,typed,famsFrom,seeRtp,hideEff){
+    var side=hasWord(typed,'left')?'left':hasWord(typed,'right')?'right':'';
+    var skip={};g.all.concat(['left','right','encounter','healing','open','closed'],Object.keys({initial:1,subsequent:1,routine:1,delayed:1,nonunion:1,malunion:1,sequela:1,sequelae:1})).forEach(function(w){skip[w]=1;});
+    var onlyWords=[];g.sets.forEach(function(st){(st.only_if||[]).forEach(function(w){onlyWords.push(w);});});
+    var rest=typed.filter(function(w){return !skip[w]&&!STOP[w]&&!onlyWords.some(function(o){return sameWord(w,o);});}).map(stem);
+    var sets=g.sets.filter(function(st){return !st.only_if||st.only_if.some(function(w){return hasWord(typed,w);});});
+    sets=sets.filter(function(st){return st.only_if;}).concat(sets.filter(function(st){return !st.only_if;}));  // asked-for sets first
+    var res=[];
+    sets.forEach(function(st){
+      var hits=[];
+      for(var i=0;i<D.d.length;i++){var r=D.d[i],c=r[0].replace('.','');
+        if(!st.prefixes.some(function(p){return c.indexOf(p.replace('.',''))===0;}))continue;
+        if(!pass(r))continue;
+        if(side){var sd=sideOf(r[1]);if(sd!==side&&sd!=='none')continue;}
+        if(rest.length&&!rest.every(function(w){return hasPre(dw[i],w);}))continue;
+        if(isRtp(r)){seeRtp(r);if(hideEff)continue;}
+        hits.push([i,r]);}
+      famsFrom(hits).forEach(function(e){e.g=st.label;res.push(e);});
+    });
+    return res;
+  }
+  function load(){
+    if(D) return;
+    if(window.PDPM_ICD){ready(window.PDPM_ICD);return;}
+    fetch(DATA_URL).then(function(r){if(!r.ok)throw 0;return r.json();}).then(ready).catch(function(){st.textContent='The code list could not load. Please refresh the page.';});
+  }
+  function pass(r){
+    var cat=D.cats[r[2]];
+    if(filter==='primary')return cat!=='Return to Provider';
+    if(filter==='rtp')return cat==='Return to Provider';
+    if(filter==='surg')return r[3]>0;
+    if(filter==='nta')return r.length>4&&r[4];
+    if(filter==='slp')return r.length>5;
+    return true;
+  }
+  // Search: every word must start a word in the description (or abbreviation is expanded).
+  // Best matches first: fewest extra words, search words before the first comma, whole words.
+  var SYN=null, SHOW={}, QUIET={};  // SYN = synonym layer from the data file (D.syn). ABBR below is the fallback for an older data file.
+  var ABBR={uti:'urinary tract infection',chf:'heart failure',hf:'heart failure',copd:'chronic obstructive pulmonary',afib:'atrial fibrillation',cva:'cerebral infarction',mi:'myocardial infarction',dm:'diabetes',ckd:'chronic kidney disease',esrd:'end stage renal disease',pe:'pulmonary embolism',fx:'fracture'};
+  var STOP={of:1,the:1,and:1,or:1,'with':1,'in':1,to:1,'for':1,a:1,an:1,on:1,by:1,due:1,without:1};
+  var FREE={unspecified:1,other:1,site:1,not:1,specified:1,type:1,organism:1};
+  var ENC=/, (initial encounter|subsequent encounter|sequela)/;
+  function toks(s){return s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);}
+  function stem(w){return w.length>4?w.replace(/(ed|es|s)$/,''):w;}
+  function qwords(raw){var w=[],ex=[];toks(raw).forEach(function(t){if(ABBR[t]){if(!QUIET[t])ex.push((SHOW[t]||ABBR[t])+' ('+t.toUpperCase()+')');w=w.concat(toks(ABBR[t]));}else if(!STOP[t])w.push(stem(t));});return{w:w,ex:ex};}
+  function hasPre(ws,x){for(var i=0;i<ws.length;i++)if(ws[i].indexOf(x)===0)return true;return false;}
+  function score(r,dw,qw){
+    for(var i=0;i<qw.length;i++)if(!hasPre(dw,qw[i]))return null;
+    var m=r[1].toLowerCase().split(ENC)[0],hw=toks(m.split(',')[0]),full=toks(m),s=0;
+    for(i=0;i<qw.length;i++){if(!hasPre(hw,qw[i]))s+=10;if(!full.some(function(w){return w===qw[i]||w===qw[i]+'s'||w===qw[i]+'es'||w===qw[i]+'ing'||w===qw[i]+'ed'||w===qw[i]+'e';}))s+=6;}
+    full.forEach(function(w){if(STOP[w]||FREE[w]||/^[0-9]$/.test(w))return;for(var j=0;j<qw.length;j++)if(w.indexOf(qw[j])===0)return;s+=3;});
+    if(full[0]&&qw[0]&&full[0].indexOf(qw[0])===0)s-=2;
+    var ch=r[0].charAt(0);if(ch==='O'||ch==='P')s+=8;else if('VWXY'.indexOf(ch)>=0)s+=20;
+    return s;}
+  var HL=null;
+  function hl(t){var h=esc(t);if(HL)h=h.replace(HL,'$1<mark>$2</mark>');return h;}
+  function isRtp(r){return D.cats[r[2]]==='Return to Provider';}
+  function info(r,noHints){
+    var cat=D.cats[r[2]],h='',ex=[];
+    if(!isRtp(r)){h+='<span class="tag">'+PTOT[cat]+'</span>';if(cat==='Acute Neurologic')h+='<span class="tag slp">Counts as 1 of 3 SLP conditions</span>';}
+    if(r[3]===1){h+='<span class="tag surg">May be eligible for orthopedic surgery categories</span>';ex.push('With J2300–J2420 coded: Major Joint Replacement or Spinal Surgery. With J2500–J2530: Orthopedic Surgery.');}
+    if(r[3]===2){h+='<span class="tag surg">May be eligible for Non-Orthopedic Surgery</span>';ex.push('With a procedure in J2600–J2940 coded: Non-Orthopedic Surgery.');}
+    if(r.length>4&&r[4]){r[4].forEach(function(i){var n=D.nta[i];h+='<span class="tag nta">NTA +'+n[1]+(n[1]>1?' points':' point')+': '+esc(n[0])+'</span>';});
+      ex.push(r[0]==='B20'?'HIV/AIDS goes on the SNF claim, not the MDS. It also raises the Nursing component by 18%.':'Counts when coded in I8000. Each NTA condition counts once.');}
+    if(r.length>5){h+='<span class="tag slp">SLP comorbidity: '+esc(D.slp[r[5]])+'</span>';}
+    if(!noHints)h+=hints(r);
+    return{h:h,ex:ex};
+  }
+  function hints(r){var c=r[0].replace('.',''),h='';for(var i=0;i<HINTS.length;i++){if(HINTS[i][0].test(c)){h+='<span class="tag hint">Section I item to check: '+HINTS[i][1]+'</span>';}}return h;}
+  // Three quick answers: can it be primary, what category, what does it add.
+  function quick(r){
+    var add=[];
+    if(r.length>4&&r[4]&&r[4].length){var pts=0,names=[];r[4].forEach(function(i){pts+=D.nta[i][1];names.push(D.nta[i][0]);});
+      add.push('NTA ('+pts+(pts>1?' pts':' pt')+(names.length>1?': '+esc(names.join(' + ')):'')+')');}
+    if(r.length>5)add.push('SLP');
+    return '<div class="quick"><strong>Primary:</strong> '+(isRtp(r)?'No (Return to Provider)':'Yes')+' · <strong>Category:</strong> '+esc(D.cats[r[2]])+' · <strong>Adds:</strong> '+(add.length?add.join(' + '):'nothing')+'</div>';
+  }
+  // The words in the suggestion that are not in the original (usually the side or site).
+  function diffLabel(orig,sug){
+    var o=toks(orig.split(ENC)[0]),cnt={},st=toks(sug.split(ENC)[0]),first=-1,last=-1;o.forEach(function(w){cnt[w]=(cnt[w]||0)+1;});
+    st.forEach(function(w,i){if(cnt[w]>0)cnt[w]--;else{if(first<0)first=i;last=i;}});
+    if(first<0)return null;
+    if(last+1<st.length)last++;  // add the word that follows, for example "right femur"
+    return last-first<6?st.slice(first,last+1).join(' '):null;
+  }
+  // "Use this instead" box for Return to Provider codes. Works without D.alt (shows the warning only).
+  function altBox(r){
+    if(!isRtp(r))return '';
+    var base='⚠ CMS won’t accept this as the primary diagnosis.',a=D.alt&&D.alt[r[0]],links=[];
+    if(a)a.forEach(function(c){var x=byCode[c];if(!x)return;var l=diffLabel(r[1],x[1])||x[1];
+      links.push('<button type="button" class="linkbtn" data-alt="'+c+'"><strong>'+c+'</strong></button> ('+esc(l)+')');});
+    if(!links.length)return '<div class="warn">'+base+'</div>';
+    return '<div class="warn">'+base+' More specific codes that can be primary: '+links.join(', ')+'. Use one only if the medical record supports it.</div>';
+  }
+  function copyBtn(code){return '<button type="button" class="copy" data-copy="'+code+'" aria-label="Copy '+code+'">Copy</button>';}
+  function tagsDiv(h){return h?'<div class="tags">'+h+'</div>':'';}
+  function exDiv(ex){return ex.length?'<div class="explain">'+ex.join(' ')+'</div>':'';}
+  function card(r){
+    var i=info(r);
+    return '<div class="card"><div class="card-top"><span class="code">'+r[0]+'</span>'+copyBtn(r[0])+'<span class="desc">'+hl(r[1])+'</span></div>'+quick(r)+tagsDiv(i.h)+altBox(r)+exDiv(i.ex)+'</div>';
+  }
+  function shortTags(r){
+    var h='';
+    if(r[3])h+='<span class="tag surg">Surgery eligible</span>';
+    if(r.length>4&&r[4])h+='<span class="tag nta">NTA</span>';
+    if(r.length>5)h+='<span class="tag slp">SLP</span>';
+    return h;}
+  // A code family: the same diagnosis with different 7th characters. Show only the code(s)
+  // that match the 7th character picked above the results.
+  function restOf(r,head){return r[1].slice(head.length+2).toLowerCase();}
+  function encOk(t,e){
+    if(e==='initial')return t.indexOf('initial encounter')===0;
+    if(e==='sequela')return t.indexOf('sequela')===0;
+    if(t.indexOf('subsequent encounter')!==0)return false;
+    if(e==='routine')return !/delayed|nonunion|malunion/.test(t);
+    return t.indexOf(e==='delayed'?'delayed healing':e)>=0;}
+  function nice(r,head){var t=r[1].slice(head.length+2);return t.charAt(0).toUpperCase()+t.slice(1);}
+  function frxOk(t,f){if(t.indexOf('fracture')<0)return true;return f==='open'?t.indexOf('open fracture')>=0:t.indexOf('open fracture')<0;}
+  function famCard(m){
+    if(m.length===1)return card(m[0]);
+    var head=m[0][1].split(ENC)[0],e=$('enc').value,f=$('frx').value;
+    var pick=m.filter(function(r){var t=restOf(r,head);return encOk(t,e)&&frxOk(t,f);});
+    if(!pick.length)pick=m.filter(function(r){return encOk(restOf(r,head),e);});
+    var note=m.length+' codes in this family. Change the 7th character above to see a different one.';
+    if(!pick.length){pick=m;note='This family has no code for that 7th character. All '+m.length+' codes are shown.';}
+    var body;
+    if(pick.length===1){var r=pick[0],i=info(r);
+      body='<div class="pick"><div class="pick-row"><span class="code">'+r[0]+'</span>'+copyBtn(r[0])+'<span>'+esc(nice(r,head))+'</span></div>'+quick(r)+tagsDiv(i.h)+altBox(r)+exDiv(i.ex)+'</div>';}
+    else body='<div class="pick">'+pick.map(function(r){return '<div class="pickitem"><div class="pick-row"><span class="code">'+r[0]+'</span>'+copyBtn(r[0])+'<span>'+esc(nice(r,head))+'</span>'+shortTags(r)+'</div>'+quick(r)+altBox(r)+'</div>';}).join('')+'</div>';
+    return '<div class="card"><div class="card-top"><span class="code">'+m[0][0].slice(0,-1)+'_</span><span class="desc">'+hl(head)+'</span></div>'+body+'<div class="fam-note">'+note+'</div></div>';
+  }
+  function $(id){return document.getElementById(id);}
+  function setFilter(f){
+    filter=f;
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x.dataset.f===f);});
+    syncRtpBox();
+  }
+  // The Return to Provider checkbox. Remembered only while the page is open.
+  function syncRtpBox(){
+    var cb=$('hidertp');
+    if(filter==='rtp'){cb.checked=false;cb.disabled=true;}else{cb.disabled=false;cb.checked=hideRtp;}
+    $('rtpwrap').classList.toggle('off',cb.disabled);
+  }
+  function updRtp(n){
+    var cb=$('hidertp');
+    $('rtptxt').innerHTML=(cb.checked?'Hide Return to Provider codes (<span id="rtpn">':'Return to Provider codes (<span id="rtpn">')+n.toLocaleString()+(cb.checked?'</span> hidden)':'</span> shown)');
+  }
+  // Narrow-down buttons. Counts are cards (code families count once).
+  function entryOk(e,skip){
+    for(var g=0;g<NRE.length;g++){
+      if(g===skip)continue;var s2=sel[NRE[g].id];if(!s2||!s2.length)continue;
+      var ok=false;for(var o=0;o<NRE[g].opts.length;o++)if(s2.indexOf(NRE[g].opts[o].label)>=0&&e.f[g][o]){ok=true;break;}
+      if(!ok)return false;}
+    return true;
+  }
+  function narrowGroups(base){
+    if(base.length<=10)return [];
+    base.forEach(function(e){var t=e.m[0][1];e.f=NRE.map(function(g){return g.opts.map(function(o){return o.re.test(t);});});});
+    var res=[];
+    NRE.forEach(function(g,gi){
+      var any=g.opts.map(function(o,oi){return base.some(function(e){return e.f[gi][oi];});}).filter(Boolean).length;
+      if(any<2)return;
+      var s2=sel[g.id]||[],opts=[];
+      g.opts.forEach(function(o,oi){
+        var n=0;base.forEach(function(e){if(e.f[gi][oi]&&entryOk(e,gi))n++;});
+        if(n>0||s2.indexOf(o.label)>=0)opts.push({label:o.label,n:n,on:s2.indexOf(o.label)>=0});});
+      res.push({id:g.id,label:g.label,opts:opts});
+    });
+    return res;
+  }
+  function renderNarrow(groups){
+    var box=$('narrow');
+    if(!groups.length){box.classList.add('hidden');box.innerHTML='';return;}
+    var anySel=false;
+    var h=groups.map(function(g){return '<div class="ngroup"><span class="nlabel">'+esc(g.label)+':</span>'+g.opts.map(function(o){if(o.on)anySel=true;
+      return '<button type="button" class="nbtn'+(o.on?' on':'')+'" aria-pressed="'+o.on+'" data-g="'+g.id+'" data-o="'+esc(o.label)+'">'+esc(o.label)+' ('+o.n+')</button>';}).join('')+'</div>';}).join('');
+    if(anySel)h+='<div><button type="button" class="linkbtn nclear" id="nclear">Clear</button></div>';
+    box.innerHTML=h;box.classList.remove('hidden');
+  }
+  function sline(){
+    var o=$('enc').options[$('enc').selectedIndex].text.split(': '),open=$('frx').value==='open';
+    return '<div class="sline">'+esc(open?'Showing '+o[1]+' (open fractures)':'Showing '+o[0]+' ('+o[1]+')')+'. <button type="button" class="linkbtn" id="changeit">Change it</button></div>';
+  }
+  function run(){
+    if(!D)return;
+    var raw=q.value.trim().toLowerCase(), html='', note='', rtpN=0, entries=[], wordMode=false;
+    var codeLike=/^[a-z][0-9]/.test(raw), key=raw.replace(/\./g,''), hideEff=hideRtp&&filter!=='rtp';
+    HL=null;
+    if(!raw && filter==='all'){out.innerHTML='';renderNarrow([]);updRtp(0);$('seventh').classList.add('hidden');st.textContent=D.d.length.toLocaleString()+' ICD-10-CM codes loaded. Start typing.';return;}
+    if(!raw||codeLike){
+      $('seventh').classList.add('hidden');
+      for(var i=0;i<D.d.length;i++){var r=D.d[i];if((!raw||r[0].replace('.','').toLowerCase().indexOf(key)===0)&&pass(r)){if(isRtp(r)){rtpN++;if(hideEff)continue;}entries.push({m:[r]});}}
+    } else {
+      wordMode=true;
+      var ENCW={initial:'initial',subsequent:'routine',routine:'routine',delayed:'delayed',nonunion:'nonunion',malunion:'malunion',sequela:'sequela',sequelae:'sequela'};
+      var typed=normTyped(raw);
+      typed.forEach(function(t){if(ENCW[t])$('enc').value=ENCW[t];if(t==='open'||t==='closed')$('frx').value=t;});
+      var Q=qwords(typed.filter(function(t){return !ENCW[t]&&t!=='open'&&t!=='closed'&&t!=='encounter'&&t!=='healing';}).join(' ')),hits=[];
+      if(Q.w.length)HL=new RegExp('(^|[^a-z0-9])('+Q.w.join('|')+')','gi');
+      var rtpSeen={};
+      var seeRtp=function(r){if(!rtpSeen[r[0]]){rtpSeen[r[0]]=1;rtpN++;}};
+      for(var i=0;i<D.d.length;i++){var r=D.d[i];if(!pass(r))continue;var sc=Q.w.length?score(r,dw[i],Q.w):null;if(sc!==null){if(isRtp(r)){seeRtp(r);if(hideEff)continue;}hits.push([sc,r]);}}
+      if(!hits.length&&!rtpN){var words=raw.split(/\s+/).filter(Boolean);  // fallback: words anywhere
+        for(var i=0;i<D.d.length;i++){var r=D.d[i],ok=pass(r);for(var w=0;ok&&w<words.length;w++)if(idx[i].indexOf(words[w])<0)ok=false;if(ok){if(isRtp(r)){seeRtp(r);if(hideEff)continue;}hits.push([50,r]);}}}
+      // A code family: the same diagnosis with different 7th characters.
+      var famsFrom=function(hs){
+        var fam={},order=[];
+        hs.forEach(function(h){var r=h[1],c=r[0].replace('.',''),k=(c.length===7&&ENC.test(r[1]))?r[0].slice(0,-1):r[0];
+          if(!fam[k]){fam[k]={s:h[0],len:r[1].length,m:[]};order.push(k);}var f=fam[k];f.m.push(r);if(h[0]<f.s)f.s=h[0];if(r[1].length<f.len)f.len=r[1].length;});
+        order.sort(function(a,b){return fam[a].s-fam[b].s||fam[a].len-fam[b].len||(a<b?-1:1);});
+        return order.map(function(k){return fam[k];});};
+      entries=famsFrom(hits);
+      var grp=SYN?findGroup(typed):null;
+      if(grp){
+        var ge=groupFams(grp,typed,famsFrom,seeRtp,hideEff),seen={};
+        ge.forEach(function(e){e.m.forEach(function(r){seen[r[0]]=1;});});
+        var other=entries.filter(function(e){return !e.m.some(function(r){return seen[r[0]];});});
+        other.forEach(function(e){e.g='Other matches';});
+        entries=ge.concat(other);
+        if(grp.note)note+='<div class="tip">'+esc(grp.note)+'</div>';
+      } else if(SYN&&(SYN.hints||[]).length){
+        SYN.hints.forEach(function(h){
+          if(h.all.every(function(w){return hasWord(typed,w);})&&!(h.not||[]).some(function(w){return hasWord(typed,w);}))
+            note+='<div class="tip">'+esc(h.text)+' <button type="button" class="linkbtn" data-q="'+esc(h.query)+'">'+esc(h.button)+'</button></div>';});
+      }
+      if(SYN&&(SYN.tips||[]).length){
+        SYN.tips.forEach(function(tp){
+          if(entries.some(function(e){return tp.code_prefixes.some(function(p){return e.m[0][0].indexOf(p)===0;});}))note+='<div class="tip">'+esc(tp.text)+'</div>';});
+      }
+      if(Q.ex.length)note+='<div class="tip">Searching for '+esc(Q.ex.join(', '))+'.</div>';
+      if(!SYN&&Q.w.indexOf('hip')>=0&&Q.w.some(function(w){return w.indexOf('fractur')===0;}))
+        note+='<div class="tip">ICD-10 codes most hip fractures as fractures of the <strong>femur</strong> (for example, the femoral neck or trochanter). Try <button type="button" class="linkbtn" data-q="left femur fracture">left femur fracture</button> or <button type="button" class="linkbtn" data-q="right femur fracture">right femur fracture</button>.</div>';
+    }
+    // Narrow-down buttons (shown only for more than 10 results)
+    var groups=narrowGroups(entries);
+    renderNarrow(groups);
+    var narrowed=false;
+    if(groups.length){var shownIds=groups.map(function(g){return g.id;});
+      var keep=entries.filter(function(e){for(var g=0;g<NRE.length;g++){if(shownIds.indexOf(NRE[g].id)<0)continue;var s2=sel[NRE[g].id];if(!s2||!s2.length)continue;var ok=false;for(var o=0;o<NRE[g].opts.length;o++)if(s2.indexOf(NRE[g].opts[o].label)>=0&&e.f[g][o]){ok=true;break;}if(!ok)return false;}return true;});
+      narrowed=keep.length!==entries.length;entries=keep;}
+    var total=0;entries.forEach(function(e){total+=e.m.length;});
+    var lim=shown, hid=hideEff?rtpN:0;
+    if(wordMode){
+      var grouped=entries.some(function(e){return e.g;});
+      var anyFam=(grouped?entries:entries.slice(0,lim)).some(function(e){return e.m.length>1;});
+      $('seventh').classList.toggle('hidden',!anyFam);
+      var cards='',hidden=0;
+      if(grouped){var cur=null,cnt=0;
+        entries.forEach(function(e){if(e.g!==cur){cur=e.g;cnt=0;cards+='<h3 class="grp">'+esc(cur)+'</h3>';}
+          if(cnt<lim)cards+=famCard(e.m);else hidden++;cnt++;});}
+      else{cards=entries.slice(0,lim).map(function(e){return famCard(e.m);}).join('');hidden=Math.max(0,entries.length-lim);}
+      html=(anyFam?sline():'')+cards+(hidden?'<div class="more">'+(grouped?'Showing the best '+lim+' in each group. '+hidden.toLocaleString()+' more are hidden.':'Showing the best '+lim+' of '+entries.length.toLocaleString()+' results.')+' Add words to narrow it down, for example left or right, or the part of the bone.</div><button type="button" class="showmore" id="showmore">Show '+Math.min(MAX,hidden)+' more</button>':'');
+      st.textContent=total?total.toLocaleString()+(total===1?' code':' codes')+(entries.length<total?' in '+entries.length.toLocaleString()+(entries.length===1?' group':' groups'):'')+'. Best matches first.'+(narrowed?' Narrowed by your choices.':''):(hid?'No codes to show. ':'No matching codes. Check the spelling or try other words.');
+    } else {
+      html=entries.slice(0,lim).map(function(e){return card(e.m[0]);}).join('')+(entries.length>lim?'<div class="more">Showing the first '+lim+' of '+entries.length.toLocaleString()+' matches. Type more to narrow it down.</div><button type="button" class="showmore" id="showmore">Show '+Math.min(MAX,entries.length-lim)+' more</button>':'');
+      st.textContent=total?total.toLocaleString()+(total===1?' match':' matches')+(narrowed?'. Narrowed by your choices.':''):(hid?'No codes to show. ':'No matching codes. Check the code or try other words.');
+    }
+    if(!total&&hid)st.textContent+=hid.toLocaleString()+' matching Return to Provider '+(hid===1?'code is':'codes are')+' hidden. Uncheck the box below to see '+(hid===1?'it':'them')+'.';
+    updRtp(rtpN);
+    out.innerHTML=note+html;
+    if(raw){try{history.replaceState(null,'','?q='+encodeURIComponent(q.value.trim()));}catch(e){}}
+  }
+  function newSearch(v){q.value=v;sel={};shown=MAX;run();}
+  var t; q.addEventListener('input',function(){clearTimeout(t);sel={};shown=MAX;t=setTimeout(run,120);});
+  ['enc','frx'].forEach(function(id){document.getElementById(id).addEventListener('change',run);});
+  q.addEventListener('focus',load);
+  document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+    sel={};shown=MAX;setFilter(b.dataset.f);load();run();});});
+  $('hidertp').addEventListener('change',function(){hideRtp=this.checked;sel={};shown=MAX;run();});
+  function copyText(btn,code){
+    function done(m){var old='Copy';btn.textContent=m;clearTimeout(btn._t);btn._t=setTimeout(function(){btn.textContent=old;},1500);}
+    function fallback(){
+      try{var el=btn.parentNode.querySelector('.code');var rg=document.createRange();rg.selectNodeContents(el);var sl=window.getSelection();sl.removeAllRanges();sl.addRange(rg);
+        if(document.execCommand&&document.execCommand('copy'))done('Copied');else done('Press Ctrl+C');}catch(e){done('Press Ctrl+C');}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(function(){done('Copied');},fallback);}else fallback();
+  }
+  out.addEventListener('click',function(ev){
+    var el=ev.target.closest?ev.target.closest('button'):null;if(!el)return;
+    if(el.dataset.copy){copyText(el,el.dataset.copy);return;}
+    if(el.dataset.q){newSearch(el.dataset.q);return;}
+    if(el.dataset.alt){setFilter('all');newSearch(el.dataset.alt);return;}
+    if(el.id==='showmore'){shown+=MAX;run();return;}
+    if(el.id==='changeit'){var sv=$('seventh');if(sv.scrollIntoView)sv.scrollIntoView({behavior:'smooth',block:'center'});$('enc').focus();}
+  });
+  $('narrow').addEventListener('click',function(ev){
+    var el=ev.target.closest?ev.target.closest('button'):null;if(!el)return;
+    if(el.id==='nclear'){sel={};shown=MAX;run();return;}
+    var g=el.dataset.g,o=el.dataset.o;if(!g)return;
+    var a=sel[g]||[],i=a.indexOf(o);if(i>=0)a.splice(i,1);else a.push(o);sel[g]=a;shown=MAX;run();
+    var again=$('narrow').querySelector('[data-g="'+g+'"][data-o="'+o+'"]');if(again&&again.focus)again.focus();
+  });
+  if('requestIdleCallback' in window) requestIdleCallback(load); else setTimeout(load,1200);
+})();
+</script>
+</body>
+</html>
